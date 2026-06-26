@@ -1,8 +1,24 @@
-PySide6==6.6.0
-watchdog==3.0.0
-google-api-python-client==2.111.0
+# Core UI
+PySide6==6.8.3
+
+# Filesystem watching
+watchdog==4.0.0
+
+# Google Drive API
+google-api-python-client==2.163.0
 google-auth-httplib2==0.2.0
-google-auth-oauthlib==1.2.0
-tenacity==8.2.3
-python-dotenv==1.0.0
-platformdirs==4.1.0
+google-auth-oauthlib==1.2.1
+
+# Retry / backoff (used transitively; kept for explicit pinning)
+tenacity==9.0.0
+
+# Config helpers
+python-dotenv==1.1.0
+platformdirs==4.3.6
+
+# HTTP (required by google-auth-httplib2 and resumable upload progress query)
+httplib2==0.22.0
+
+# Windows startup shortcut support (only needed if running setup_startup.py)
+pywin32==306; sys_platform == "win32"
+winshell==0.6; sys_platform == "win32"
